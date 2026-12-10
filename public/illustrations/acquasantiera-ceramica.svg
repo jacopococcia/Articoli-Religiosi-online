@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Acquasantiera da parete in ceramica smaltata chiara">
+  <defs>
+    <linearGradient id="bg-ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ed"/>
+      <stop offset="60%" stop-color="#ede8dd"/>
+      <stop offset="100%" stop-color="#e2dbcc"/>
+    </linearGradient>
+    <linearGradient id="glazed-ivory" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#f4f0e7"/>
+      <stop offset="100%" stop-color="#ded6c7"/>
+    </linearGradient>
+    <linearGradient id="basin-interior" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d5cebf"/>
+      <stop offset="100%" stop-color="#ebe5d9"/>
+    </linearGradient>
+    <filter id="font-shadow" x="-20%" y="-15%" width="150%" height="145%">
+      <feDropShadow dx="10" dy="14" stdDeviation="12" flood-color="#53493a" flood-opacity="0.19"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-ceramic)"/>
+  <ellipse cx="140" cy="100" rx="260" ry="180" fill="#ffffff" fill-opacity="0.48"/>
+  <rect x="44" y="44" width="712" height="512" fill="none" stroke="#d8d1c2" stroke-width="1"/>
+  <g filter="url(#font-shadow)">
+    <!-- Back ceramic plaque (arched classic wall font shape) -->
+    <path d="M326 392 V202 C326 144 358 106 400 106 C442 106 474 144 474 202 V392 C474 440 444 486 400 486 C356 486 326 440 326 392 Z" fill="url(#glazed-ivory)" stroke="#c5bca9" stroke-width="1.6"/>
+    <!-- Subtle inner ceramic rim -->
+    <path d="M338 386 V206 C338 156 364 120 400 120 C436 120 462 156 462 206 V386" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.85"/>
+    <!-- Hanging hole -->
+    <circle cx="400" cy="136" r="5" fill="#d9d1c2" stroke="#bcb29e" stroke-width="1"/>
+    <!-- Subtle embossed ceramic cross -->
+    <path d="M400 166 V294 M360 212 H440" stroke="#c2b7a2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M400 166 V294 M360 212 H440" stroke="#fbf9f4" stroke-width="8" stroke-linecap="round"/>
+    <path d="M400 174 V286 M368 212 H432" stroke="#b08d3c" stroke-width="1.1" stroke-opacity="0.65" stroke-linecap="round"/>
+    <!-- Curved protruding water basin (vaschetta) -->
+    <ellipse cx="400" cy="368" rx="84" ry="22" fill="url(#basin-interior)" stroke="#bdb3a0" stroke-width="1.4"/>
+    <path d="M316 368 C316 442 352 486 400 486 C448 486 484 442 484 368 C462 384 434 390 400 390 C366 390 338 384 316 368 Z" fill="url(#glazed-ivory)" stroke="#bfb5a2" stroke-width="1.5"/>
+    <!-- Soft specular glaze highlight on basin -->
+    <path d="M340 404 C354 444 374 466 396 472" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+  </g>
+</svg>

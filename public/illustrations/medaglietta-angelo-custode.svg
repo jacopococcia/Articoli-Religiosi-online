@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Medaglietta dell'Angelo Custode in argento 925 per battesimo">
+  <defs>
+    <linearGradient id="linen-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ee"/>
+      <stop offset="60%" stop-color="#eee9de"/>
+      <stop offset="100%" stop-color="#e3dccd"/>
+    </linearGradient>
+    <radialGradient id="baptism-silver" cx="36%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#e3e3df"/>
+      <stop offset="85%" stop-color="#c5c5bf"/>
+      <stop offset="100%" stop-color="#b1b0aa"/>
+    </radialGradient>
+    <filter id="drop-bap" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="5" dy="12" stdDeviation="10" flood-color="#524a3e" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#linen-bg)"/>
+  <ellipse cx="160" cy="100" rx="260" ry="170" fill="#ffffff" fill-opacity="0.5"/>
+  <!-- Fine silver chain loop -->
+  <ellipse cx="400" cy="278" rx="185" ry="155" fill="none" stroke="#bdbcb6" stroke-width="2.6" stroke-dasharray="2.5 3.5"/>
+  <g filter="url(#drop-bap)">
+    <!-- Small delicate bail -->
+    <rect x="390" y="198" width="20" height="34" rx="10" fill="url(#baptism-silver)" stroke="#9a9992" stroke-width="1.3"/>
+    <ellipse cx="400" cy="211" rx="4.2" ry="7" fill="#eee9de"/>
+    <!-- Petite smooth-edge baptismal medallion -->
+    <circle cx="400" cy="342" r="112" fill="url(#baptism-silver)" stroke="#9b9a94" stroke-width="2"/>
+    <circle cx="400" cy="342" r="99" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.8"/>
+    <circle cx="400" cy="342" r="93" fill="none" stroke="#96958e" stroke-width="0.9"/>
+    <!-- Guardian Angel relief engraving -->
+    <!-- Small star above -->
+    <path d="M400 264 L402.8 271.2 L410 274 L402.8 276.8 L400 284 L397.2 276.8 L390 274 L397.2 271.2 Z" fill="#9c8a5d" fill-opacity="0.65"/>
+    <!-- Angel Wings -->
+    <path d="M392 332 C360 296 326 302 324 332 C322 356 346 372 380 374 C362 362 356 346 364 336" fill="#d8d8d3" stroke="#7d7c76" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M408 332 C440 296 474 302 476 332 C478 356 454 372 420 374 C438 362 444 346 436 336" fill="#d8d8d3" stroke="#7d7c76" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Angel Head & Halo -->
+    <ellipse cx="400" cy="296" rx="16" ry="5" fill="none" stroke="#8d702f" stroke-width="1.2"/>
+    <circle cx="400" cy="316" r="14" fill="#e9e9e5" stroke="#7d7c76" stroke-width="1.3"/>
+    <!-- Folded hands & serene robe -->
+    <path d="M376 410 C378 370 385 338 400 338 C415 338 422 370 424 410 C412 415 388 415 376 410 Z" fill="#e2e2dd" stroke="#7d7c76" stroke-width="1.3"/>
+    <path d="M395 362 L400 349 L405 362" fill="none" stroke="#7d7c76" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+# Articoli Sacri online
+
+> Guida editoriale italiana dedicata alla scelta di oggetti sacri, articoli religiosi e idee regalo per le ricorrenze cristiane disponibili su Amazon.it.
+
+## Identità e Trasparenza
+- Lingua: Italiano (`it-IT`)
+- Natura del sito: Guida editoriale e aggregatore informativo indipendente (non vende direttamente prodotti).
+- Affiliazione: Partecipa al Programma Affiliazione Amazon EU (`tag=280177-21`). I prezzi e la disponibilità non vengono inventati né archiviati staticamente e vanno verificati direttamente su Amazon.it.
+- Informativa affiliazione: /informativa-affiliazione
+- Chi siamo: /chi-siamo
+
+## Categorie Principali
+- [Rosari e corone](/categorie/rosari-e-corone): rosari in legno di ulivo, argento 925, metallo, corone e portarosari.
+- [Croci e crocifissi](/categorie/croci-e-crocifissi): crocifissi da parete, croci da tavolo, croci da collo e per bambini.
+- [Medaglie e medagliette](/categorie/medaglie-e-medagliette): medaglie della Madonna, santi patroni e battesimo.
+- [Gioielli religiosi](/categorie/gioielli-religiosi): collane con croce, bracciali religiosi, anelli e ciondoli.
+- [Immagini, icone e quadri sacri](/categorie/immagini-icone-quadri-sacri): icone su tavola di legno, quadri della Sacra Famiglia e stampe sacre.
+- [Statue e articoli per la casa](/categorie/statue-articoli-casa): statue della Madonna e dei santi, acquasantiere e angolo della preghiera.
+- [Candele e articoli per la preghiera](/categorie/candele-articoli-preghiera): candele in cera d'api, portacandele, custodie per Bibbia e accessori.
+- [Regali per occasioni religiose](/categorie/regali-occasioni-religiose): selezione trasversale di doni sobri per sacramenti e festività.
+
+## Pagine per Occasioni Religiose
+- [Regali per il battesimo](/occasioni/regali-battesimo)
+- [Regali per la Prima Comunione](/occasioni/regali-prima-comunione)
+- [Regali per la Cresima](/occasioni/regali-cresima)
+- [Regali per padrino e madrina](/occasioni/regali-padrino-madrina)
+- [Regali per matrimonio religioso](/occasioni/regali-matrimonio-religioso)
+- [Regali per anniversario di matrimonio](/occasioni/regali-anniversario-matrimonio)
+- [Regali religiosi per Natale](/occasioni/regali-religiosi-natale)
+- [Regali religiosi per Pasqua](/occasioni/regali-religiosi-pasqua)
+- [Regali per bambini](/occasioni/regali-bambini)
+- [Regali per catechismo](/occasioni/regali-catechismo)
+- [Accessori per pellegrinaggio](/occasioni/regali-pellegrinaggio)
+- [Devozione mariana](/occasioni/devozione-mariana)
+- [Festa del santo patrono](/occasioni/festa-santo-patrono)
+
+## Guide Editoriali alla Scelta
+- [Come scegliere un rosario da regalare](/guide/come-scegliere-un-rosario-da-regalare)
+- [Idee regalo per un battesimo](/guide/idee-regalo-per-un-battesimo)
+- [Cosa regalare per la Prima Comunione](/guide/cosa-regalare-per-la-prima-comunione)
+- [Guida alla scelta di una medaglietta religiosa](/guide/guida-scelta-medaglietta-religiosa)
+- [Croce o crocifisso: differenze e significato](/guide/croce-o-crocifisso-differenze-significato)
+- [Idee per un angolo della preghiera in casa](/guide/idee-angolo-della-preghiera-in-casa)
+- [Regali religiosi per padrino e madrina](/guide/regali-religiosi-padrino-e-madrina)
+- [Come scegliere un'immagine sacra](/guide/come-scegliere-un-immagine-sacra)
+- [Idee regalo per la Cresima](/guide/idee-regalo-per-la-cresima)
+- [Accessori utili per un pellegrinaggio](/guide/accessori-utili-per-un-pellegrinaggio)

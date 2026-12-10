@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Statua della Madonna per la casa in finitura opaca avorio">
+  <defs>
+    <linearGradient id="plaster-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f3ec"/>
+      <stop offset="65%" stop-color="#ece6da"/>
+      <stop offset="100%" stop-color="#e0d9ca"/>
+    </linearGradient>
+    <linearGradient id="ivory-statue" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#fdfcf8"/>
+      <stop offset="48%" stop-color="#efeae0"/>
+      <stop offset="100%" stop-color="#d7cfc0"/>
+    </linearGradient>
+    <linearGradient id="travertine-shelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2dacb"/>
+      <stop offset="100%" stop-color="#cec4b1"/>
+    </linearGradient>
+    <filter id="statue-shadow" x="-20%" y="-15%" width="150%" height="140%">
+      <feDropShadow dx="12" dy="14" stdDeviation="14" flood-color="#584e3f" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#plaster-wall)"/>
+  <ellipse cx="150" cy="110" rx="280" ry="200" fill="#ffffff" fill-opacity="0.45"/>
+  <!-- Travertine Shelf -->
+  <rect x="0" y="486" width="800" height="114" fill="url(#travertine-shelf)"/>
+  <line x1="0" y1="486" x2="800" y2="486" stroke="#c5bba7" stroke-width="1.5"/>
+  <!-- Contact shadow -->
+  <ellipse cx="408" cy="492" rx="74" ry="12" fill="#8b7e68" fill-opacity="0.24"/>
+  <!-- Serene Matte Ivory Virgin Mary Statue -->
+  <g filter="url(#statue-shadow)">
+    <!-- Sculptural Base -->
+    <path d="M338 486 C338 474 352 466 400 466 C448 466 462 474 462 486 Z" fill="url(#ivory-statue)" stroke="#bfb5a3" stroke-width="1.3"/>
+    <!-- Flowing Mantle & Drapery -->
+    <path d="M352 468 C354 398 358 326 366 254 C370 218 376 176 382 152 C386 134 392 124 400 124 C408 124 414 134 418 152 C424 176 430 218 434 254 C442 326 446 398 448 468 Z" fill="url(#ivory-statue)" stroke="#bfb5a3" stroke-width="1.4"/>
+    <!-- Veil framing serene face -->
+    <path d="M380 156 C380 132 388 120 400 120 C412 120 420 132 420 156 C420 178 412 194 400 194 C388 194 380 178 380 156 Z" fill="#f7f3ea" stroke="#c2b8a6" stroke-width="1.2"/>
+    <!-- Calm face oval -->
+    <ellipse cx="400" cy="158" rx="13" ry="17" fill="#fbf9f3" stroke="#cbbda8" stroke-width="1"/>
+    <!-- Soft drapery folds -->
+    <path d="M380 190 C366 242 362 328 368 464" fill="none" stroke="#c8beac" stroke-width="1.3"/>
+    <path d="M420 190 C434 242 438 328 432 464" fill="none" stroke="#c8beac" stroke-width="1.3"/>
+    <path d="M384 268 C394 316 396 386 392 464" fill="none" stroke="#d0c6b5" stroke-width="1.2"/>
+    <path d="M416 268 C406 316 404 386 408 464" fill="none" stroke="#d0c6b5" stroke-width="1.2"/>
+    <!-- Gently folded praying hands -->
+    <path d="M391 258 L400 228 L409 258 C404 262 396 262 391 258 Z" fill="#fbf9f4" stroke="#b9af9c" stroke-width="1.2"/>
+    <!-- Delicate antique gold halo line behind veil -->
+    <circle cx="400" cy="154" r="34" fill="none" stroke="#b08d3c" stroke-width="1" stroke-opacity="0.5"/>
+  </g>
+</svg>

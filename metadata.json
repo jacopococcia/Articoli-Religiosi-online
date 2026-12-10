@@ -1,0 +1,6 @@
+{
+  "name": "Segni di Fede — Guida agli Oggetti Sacri e Regali Religiosi",
+  "description": "Guida editoriale italiana dedicata alla scelta di oggetti sacri, articoli religiosi e idee regalo per battesimo, comunione, cresima e ricorrenze cristiane disponibili su Amazon.it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
