@@ -4,14 +4,20 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  // Default to relative './' in production builds so dist/ works out-of-the-box on both
+  // root domains and GitHub Pages project subpaths (/repo-name/).
+  // GitHub Actions sets VITE_BASE_PATH=/<repo-name>/ for deep-link 404.html support.
+  const base = command === 'build' ? process.env.VITE_BASE_PATH || './' : '/';
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // in production builds, and prepares GitHub Pages SPA files (404.html, .nojekyll).
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,6 +30,17 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          if (fs.existsSync(distDir)) {
+            // Prevent GitHub Pages from running Jekyll processing
+            fs.writeFileSync(path.resolve(distDir, '.nojekyll'), '');
+
+            // Provide SPA fallback 404.html for GitHub Pages direct deep-link visits
+            const indexHtml = path.resolve(distDir, 'index.html');
+            const notFoundHtml = path.resolve(distDir, '404.html');
+            if (fs.existsSync(indexHtml)) {
+              fs.copyFileSync(indexHtml, notFoundHtml);
+            }
           }
         },
       },

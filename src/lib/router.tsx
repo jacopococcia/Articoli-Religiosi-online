@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { APP_BASE_PATH, stripBasePath, withBasePath } from './basePath.ts';
 
 interface RouterContextValue {
   pathname: string;
@@ -16,7 +17,7 @@ function readLocation(): { pathname: string; search: string } {
   if (typeof window === 'undefined') {
     return { pathname: '/', search: '' };
   }
-  const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const cleanPath = stripBasePath(window.location.pathname, APP_BASE_PATH);
   return {
     pathname: cleanPath,
     search: window.location.search || '',
@@ -36,7 +37,7 @@ export function sanitizeInternalPath(to: string): string {
     if (parsed.origin !== baseOrigin) {
       return '/';
     }
-    const cleanPath = parsed.pathname.replace(/\/+$/, '') || '/';
+    const cleanPath = stripBasePath(parsed.pathname, APP_BASE_PATH);
     return `${cleanPath}${parsed.search}${parsed.hash}`;
   } catch {
     return '/';
@@ -59,12 +60,13 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') return;
     const safeTo = sanitizeInternalPath(to);
     const url = new URL(safeTo, window.location.origin);
-    const nextPath = url.pathname.replace(/\/+$/, '') || '/';
+    const nextPath = stripBasePath(url.pathname, APP_BASE_PATH);
     const nextSearch = url.search || '';
-    const full = `${nextPath}${nextSearch}${url.hash || ''}`;
+    const browserPath = withBasePath(nextPath, APP_BASE_PATH);
+    const fullBrowserUrl = `${browserPath}${nextSearch}${url.hash || ''}`;
 
-    if (nextPath !== window.location.pathname || nextSearch !== window.location.search) {
-      window.history.pushState({}, '', full);
+    if (browserPath !== window.location.pathname || nextSearch !== window.location.search) {
+      window.history.pushState({}, '', fullBrowserUrl);
     }
     setLoc({ pathname: nextPath, search: nextSearch });
     if (!url.hash) {
@@ -89,7 +91,10 @@ interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
-  const safeHref = sanitizeInternalPath(to);
+  const safeInternalPath = sanitizeInternalPath(to);
+  const hrefForBrowser = safeInternalPath.startsWith('/#')
+    ? withBasePath('/', APP_BASE_PATH).replace(/\/$/, '') + safeInternalPath
+    : withBasePath(safeInternalPath, APP_BASE_PATH);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(e);
@@ -105,11 +110,11 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
       return;
     }
     e.preventDefault();
-    navigate(safeHref);
+    navigate(safeInternalPath);
   };
 
   return (
-    <a href={safeHref} onClick={handleClick} {...rest}>
+    <a href={hrefForBrowser} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

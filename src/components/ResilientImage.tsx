@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { resolveAssetUrl } from '../lib/basePath';
 
 interface ResilientImageProps {
   src: string;
@@ -16,16 +17,17 @@ export function ResilientImage({
   priority = false,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
+  const resolvedSrc = resolveAssetUrl(src);
 
   useEffect(() => {
     setHasError(false);
-  }, [src]);
+  }, [resolvedSrc]);
 
   return (
     <div className={`relative overflow-hidden bg-[#f1ede4] ${aspectClassName}`}>
       {!hasError ? (
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}

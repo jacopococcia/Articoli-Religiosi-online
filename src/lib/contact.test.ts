@@ -9,6 +9,12 @@ import {
 } from './contact.ts';
 import { sanitizeInternalPath } from './router.tsx';
 import { serializeJsonLd } from './seo.ts';
+import {
+  detectAppBasePath,
+  resolveAssetUrl,
+  stripBasePath,
+  withBasePath,
+} from './basePath.ts';
 import { DEFAULT_CONTACT_RECIPIENT, processContactSubmission } from '../../server/contactMailer.ts';
 
 test('validateContactForm rejects empty or invalid inputs and enforces GDPR privacy consent', () => {
@@ -189,4 +195,40 @@ test('serializeJsonLd escapes closing script tags to prevent JSON-LD script brea
   assert.equal(serialized.includes('>'), false);
   assert.equal(serialized.includes('&'), false);
   assert.ok(serialized.includes('\\u003c/script\\u003e'));
+});
+
+test('basePath helpers detect GitHub Pages subpath and resolve routes and assets cleanly', () => {
+  assert.equal(
+    detectAppBasePath('./', 'https://utente.github.io/articoli-sacri/assets/index-abc123.js'),
+    '/articoli-sacri'
+  );
+  assert.equal(
+    detectAppBasePath('/articoli-sacri/', 'https://utente.github.io/articoli-sacri/assets/index-abc123.js'),
+    '/articoli-sacri'
+  );
+  assert.equal(
+    detectAppBasePath('/', 'http://localhost:3000/src/lib/basePath.ts'),
+    ''
+  );
+  assert.equal(stripBasePath('/articoli-sacri/', '/articoli-sacri'), '/');
+  assert.equal(
+    stripBasePath('/articoli-sacri/categorie/rosari-e-corone', '/articoli-sacri'),
+    '/categorie/rosari-e-corone'
+  );
+  assert.equal(
+    withBasePath('/categorie/rosari-e-corone', '/articoli-sacri'),
+    '/articoli-sacri/categorie/rosari-e-corone'
+  );
+  assert.equal(
+    resolveAssetUrl('/src/assets/images/hero.jpg', '/articoli-sacri'),
+    '/articoli-sacri/src/assets/images/hero.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('/illustrations/statua-madonna-avorio.svg', '/articoli-sacri'),
+    '/articoli-sacri/illustrations/statua-madonna-avorio.svg'
+  );
+  assert.equal(
+    resolveAssetUrl('https://cdn.example.com/a.jpg', '/articoli-sacri'),
+    'https://cdn.example.com/a.jpg'
+  );
 });

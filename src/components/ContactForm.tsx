@@ -47,7 +47,9 @@ export function ContactForm({ compact = false }: ContactFormProps) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
+      const contactEndpoint =
+        (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() || '/api/contact';
+      const response = await fetch(contactEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
