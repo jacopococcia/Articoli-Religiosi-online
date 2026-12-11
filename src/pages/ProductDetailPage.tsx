@@ -138,12 +138,6 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
                 <dd className="font-medium text-[#171717] sm:text-right">{product.material}</dd>
               </div>
             )}
-            {product.dimensions && (
-              <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
-                <dt className="text-[#5c5952]">Dimensioni</dt>
-                <dd className="text-[#292929] sm:text-right">{product.dimensions}</dd>
-              </div>
-            )}
             {product.recipient && product.recipient.length > 0 && (
               <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
                 <dt className="text-[#5c5952]">Destinatario consigliato</dt>

@@ -22,7 +22,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-prima-comunione', 'regali-cresima', 'regali-pellegrinaggio', 'devozione-mariana'],
     recipient: ['Uomo', 'Donna', 'Ragazzi'],
     material: 'Legno di ulivo',
-    dimensions: 'Scheda esempio — verifica la lunghezza esatta su Amazon.it',
     style: 'Artigianale',
     devotion: 'Devozione mariana',
     giftIdea: true,
@@ -51,7 +50,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-prima-comunione', 'regali-cresima', 'regali-matrimonio-religioso', 'regali-padrino-madrina'],
     recipient: ['Donna', 'Ragazzi', 'Padrino e Madrina'],
     material: 'Argento 925',
-    dimensions: 'Scheda esempio — verifica peso e lunghezza su Amazon.it',
     style: 'Classico',
     devotion: 'Devozione mariana',
     giftIdea: true,
@@ -80,7 +78,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-pellegrinaggio', 'regali-catechismo', 'regali-padrino-madrina'],
     recipient: ['Uomo', 'Donna', 'Bambini'],
     material: 'Pelle e tessuto',
-    dimensions: 'Scheda esempio — verifica misure interne su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -108,7 +105,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-matrimonio-religioso', 'regali-anniversario-matrimonio', 'regali-religiosi-pasqua'],
     recipient: ['Coppia', 'Famiglia'],
     material: 'Legno di noce',
-    dimensions: 'Scheda esempio — verifica altezza e spessore su Amazon.it',
     style: 'Classico',
     giftIdea: true,
     shortDescription:
@@ -136,7 +132,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-anniversario-matrimonio', 'regali-religiosi-natale', 'regali-padrino-madrina'],
     recipient: ['Famiglia', 'Coppia', 'Padrino e Madrina'],
     material: 'Legno di ulivo',
-    dimensions: 'Scheda esempio — verifica misure della base su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -164,7 +159,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-battesimo', 'regali-bambini', 'regali-catechismo'],
     recipient: ['Bambini', 'Famiglia'],
     material: 'Legno chiaro',
-    dimensions: 'Scheda esempio — verifica dimensioni su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -192,7 +186,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-battesimo', 'regali-prima-comunione', 'devozione-mariana'],
     recipient: ['Bambini', 'Donna'],
     material: 'Argento 925',
-    dimensions: 'Scheda esempio — verifica diametro e inclusione catenina su Amazon.it',
     style: 'Classico',
     devotion: 'Devozione mariana',
     giftIdea: true,
@@ -221,7 +214,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['festa-santo-patrono', 'regali-cresima', 'regali-battesimo'],
     recipient: ['Uomo', 'Donna', 'Ragazzi'],
     material: 'Argento 925',
-    dimensions: 'Scheda esempio — verifica diametro e spessore su Amazon.it',
     style: 'Tradizionale',
     devotion: 'Santi e patroni',
     giftIdea: true,
@@ -250,7 +242,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-battesimo', 'regali-bambini'],
     recipient: ['Bambini'],
     material: 'Argento 925',
-    dimensions: 'Scheda esempio — verifica misure ridotte per neonati su Amazon.it',
     style: 'Classico',
     devotion: 'Angelo Custode',
     giftIdea: true,
@@ -279,7 +270,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-prima-comunione', 'regali-cresima', 'regali-padrino-madrina'],
     recipient: ['Uomo', 'Donna', 'Ragazzi'],
     material: 'Argento 925',
-    dimensions: 'Scheda esempio — verifica lunghezza catenina su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -307,7 +297,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-cresima', 'regali-prima-comunione', 'regali-catechismo', 'regali-pellegrinaggio'],
     recipient: ['Ragazzi', 'Donna', 'Uomo'],
     material: 'Acciaio e corda',
-    dimensions: 'Scheda esempio — verifica circonferenza regolabile su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -335,7 +324,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-matrimonio-religioso', 'regali-anniversario-matrimonio', 'regali-religiosi-natale', 'devozione-mariana'],
     recipient: ['Coppia', 'Famiglia', 'Padrino e Madrina'],
     material: 'Legno e tavola',
-    dimensions: 'Scheda esempio — verifica formato e supporto su Amazon.it',
     style: 'Tradizionale',
     devotion: 'Devozione mariana',
     giftIdea: true,
@@ -364,7 +352,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-matrimonio-religioso', 'regali-anniversario-matrimonio', 'regali-religiosi-natale'],
     recipient: ['Coppia', 'Famiglia'],
     material: 'Carta e tela',
-    dimensions: 'Scheda esempio — verifica dimensioni con cornice su Amazon.it',
     style: 'Classico',
     devotion: 'Sacra Famiglia',
     giftIdea: true,
@@ -393,7 +380,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['devozione-mariana', 'regali-anniversario-matrimonio', 'regali-religiosi-natale'],
     recipient: ['Famiglia', 'Donna'],
     material: 'Resina e polvere di marmo',
-    dimensions: 'Scheda esempio — verifica altezza in centimetri su Amazon.it',
     style: 'Tradizionale',
     devotion: 'Devozione mariana',
     giftIdea: true,
@@ -422,7 +408,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-matrimonio-religioso', 'regali-battesimo', 'regali-religiosi-pasqua'],
     recipient: ['Famiglia', 'Coppia'],
     material: 'Ceramica',
-    dimensions: 'Scheda esempio — verifica capienza e fissaggio su Amazon.it',
     style: 'Tradizionale',
     giftIdea: true,
     shortDescription:
@@ -450,7 +435,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-religiosi-natale', 'regali-religiosi-pasqua', 'devozione-mariana'],
     recipient: ['Famiglia', 'Donna', 'Uomo'],
     material: 'Cera naturale',
-    dimensions: 'Scheda esempio — verifica durata e numero di pezzi su Amazon.it',
     style: 'Artigianale',
     giftIdea: true,
     shortDescription:
@@ -478,7 +462,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-cresima', 'regali-catechismo', 'regali-pellegrinaggio', 'regali-padrino-madrina'],
     recipient: ['Ragazzi', 'Uomo', 'Donna', 'Padrino e Madrina'],
     material: 'Pelle e tessuto',
-    dimensions: 'Scheda esempio — confronta con le misure del tuo volume su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -506,7 +489,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-pellegrinaggio', 'festa-santo-patrono', 'devozione-mariana'],
     recipient: ['Uomo', 'Donna'],
     material: 'Legno di ulivo',
-    dimensions: 'Scheda esempio — verifica componenti del set su Amazon.it',
     style: 'Essenziale',
     giftIdea: true,
     shortDescription:
@@ -534,7 +516,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-prima-comunione', 'regali-bambini', 'regali-catechismo'],
     recipient: ['Bambini', 'Ragazzi'],
     material: 'Legno di ulivo',
-    dimensions: 'Scheda esempio — verifica contenuto del cofanetto su Amazon.it',
     style: 'Classico',
     giftIdea: true,
     shortDescription:
@@ -562,7 +543,6 @@ export const PRODUCTS: Product[] = [
     occasions: ['regali-padrino-madrina', 'regali-battesimo', 'regali-cresima'],
     recipient: ['Padrino e Madrina', 'Uomo', 'Donna'],
     material: 'Legno di ulivo',
-    dimensions: 'Scheda esempio — verifica dimensioni e astuccio su Amazon.it',
     style: 'Classico',
     giftIdea: true,
     shortDescription:

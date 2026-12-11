@@ -13,7 +13,6 @@ export interface Product {
   occasions: string[];
   recipient?: string[];
   material?: string;
-  dimensions?: string;
   style?: string;
   devotion?: string;
   giftIdea?: boolean;
