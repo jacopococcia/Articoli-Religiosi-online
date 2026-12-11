@@ -11,6 +11,7 @@ import { FilterPanel } from '../components/FilterPanel';
 import { ProductGrid } from '../components/ProductGrid';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { AtelierFrameCorners, OccasionIcon } from '../components/SacredIcons';
 
 interface OccasionDetailPageProps {
   slug: string;
@@ -92,10 +93,17 @@ export function OccasionDetailPage({ slug }: OccasionDetailPageProps) {
       />
 
       <header className="max-w-3xl">
-        <p className="text-xs font-medium text-[#7a5e21]">Guida all’occasione</p>
-        <h1 className="mt-2 font-editorial text-4xl font-medium leading-tight text-[#171717] sm:text-5xl">
-          {occasion.h1}
-        </h1>
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#dedbd2] bg-white text-[#171717]">
+            <OccasionIcon slug={occasion.slug} className="h-6 w-6" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-[#7a5e21]">Guida all’occasione</p>
+            <h1 className="mt-1 font-editorial text-4xl font-medium leading-tight text-[#171717] sm:text-5xl">
+              {occasion.h1}
+            </h1>
+          </div>
+        </div>
         <div className="mt-5 space-y-4 text-base leading-relaxed text-[#292929]">
           {occasion.introParagraphs.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
@@ -104,8 +112,9 @@ export function OccasionDetailPage({ slug }: OccasionDetailPageProps) {
 
         <aside
           aria-label="Sintesi della ricorrenza"
-          className="mt-6 border border-[#dedbd2] bg-[#f1ede4] p-5"
+          className="relative mt-6 border border-[#dedbd2] bg-[#f1ede4] p-5"
         >
+          <AtelierFrameCorners />
           <p className="text-xs font-medium text-[#7a5e21]">In sintesi · Cosa scegliere</p>
           <p data-speakable="true" className="mt-1.5 text-sm leading-relaxed text-[#292929]">
             {occasion.summary} {occasion.practicalTips[0]}
@@ -130,7 +139,8 @@ export function OccasionDetailPage({ slug }: OccasionDetailPageProps) {
       </div>
 
       {/* Practical Selection Tips */}
-      <section className="mt-14 border border-[#dedbd2] bg-white p-6 sm:p-8">
+      <section className="relative mt-14 border border-[#dedbd2] bg-white p-6 sm:p-8">
+        <AtelierFrameCorners />
         <h2 className="font-editorial text-2xl font-medium text-[#171717] sm:text-3xl">
           Consigli pratici per la scelta
         </h2>

@@ -41,6 +41,13 @@
   }
 }
 
+.bg-atelier-paper {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(176, 141, 60, 0.12) 1px, transparent 0),
+    radial-gradient(ellipse at top right, rgba(176, 141, 60, 0.08), transparent 62%);
+  background-size: 24px 24px, 100% 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

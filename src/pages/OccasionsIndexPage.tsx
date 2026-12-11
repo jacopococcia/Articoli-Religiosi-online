@@ -6,6 +6,7 @@ import { SITE_CONFIG } from '../data/siteConfig';
 import { applyPageSeo } from '../lib/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { EditorialOrnament, OccasionIcon } from '../components/SacredIcons';
 
 export function OccasionsIndexPage() {
   useEffect(() => {
@@ -37,24 +38,34 @@ export function OccasionsIndexPage() {
         </p>
       </header>
 
+      <EditorialOrnament className="mt-8" />
+
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {OCCASIONS.map((occasion) => (
           <Link
             key={occasion.slug}
             to={`/occasioni/${occasion.slug}`}
-            className="group flex flex-col justify-between border border-[#dedbd2] bg-white p-6 transition-colors hover:border-[#b08d3c]"
+            className="group flex flex-col justify-between border border-[#dedbd2] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b08d3c] hover:shadow-[0_12px_28px_-18px_rgba(23,23,23,0.16)]"
           >
             <div>
-              <h2 className="font-editorial text-2xl font-medium text-[#171717] transition-colors group-hover:text-[#7a5e21]">
-                {occasion.name}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#292929]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#dedbd2] bg-[#f8f6f0] text-[#171717] transition-colors group-hover:border-[#b08d3c] group-hover:text-[#7a5e21]">
+                  <OccasionIcon slug={occasion.slug} className="h-5 w-5" />
+                </div>
+                <h2 className="font-editorial text-2xl font-medium leading-snug text-[#171717] transition-colors group-hover:text-[#7a5e21]">
+                  {occasion.name}
+                </h2>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[#292929]">
                 {occasion.summary}
               </p>
             </div>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#7a5e21]">
+            <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#7a5e21] group-hover:text-[#171717]">
               <span>Scopri la selezione</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </span>
           </Link>
         ))}

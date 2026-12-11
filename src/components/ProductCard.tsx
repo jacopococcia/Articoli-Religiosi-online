@@ -24,13 +24,13 @@ export function ProductCard({ product, ctaLabel = 'Verifica su Amazon.it' }: Pro
   });
 
   return (
-    <article className="group flex h-full flex-col border border-[#dedbd2] bg-white transition-transform duration-200 hover:-translate-y-0.5">
-      <Link to={`/prodotto/${product.slug}`} className="block">
+    <article className="group flex h-full flex-col border border-[#dedbd2] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b08d3c]/70 hover:shadow-[0_12px_28px_-18px_rgba(23,23,23,0.22)]">
+      <Link to={`/prodotto/${product.slug}`} className="block border-b border-[#dedbd2]/75">
         <ResilientImage
           src={product.imageUrl}
           alt={product.imageAlt}
           aspectClassName="aspect-[4/3]"
-          className="transition-transform duration-300 group-hover:scale-[1.02]"
+          className="transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </Link>
 

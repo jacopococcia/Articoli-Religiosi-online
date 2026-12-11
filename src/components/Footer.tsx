@@ -2,6 +2,7 @@ import { Link } from '../lib/router';
 import { CATEGORIES } from '../data/categories';
 import { getHomeOccasions } from '../data/occasions';
 import { SITE_CONFIG } from '../data/siteConfig';
+import { EditorialOrnament } from './SacredIcons';
 
 interface FooterProps {
   onOpenCookiePreferences: () => void;
@@ -12,7 +13,8 @@ export function Footer({ onOpenCookiePreferences }: FooterProps) {
 
   return (
     <footer className="mt-20 border-t border-[#dedbd2] bg-[#f1ede4] text-[#292929]">
-      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
+        <EditorialOrnament className="mb-10" />
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link

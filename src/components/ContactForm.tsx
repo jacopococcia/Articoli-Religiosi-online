@@ -1,8 +1,9 @@
 import React, { useId, useState } from 'react';
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
 import { Link } from '../lib/router';
 import { type ContactFormErrors, validateContactForm } from '../lib/contact';
 import { submitContactMessage } from '../lib/contactDelivery';
+import { AtelierFrameCorners } from './SacredIcons';
 
 interface ContactFormProps {
   compact?: boolean;
@@ -99,15 +100,21 @@ export function ContactForm({ compact = false }: ContactFormProps) {
   const hpId = `${uid}-website`;
 
   return (
-    <div className={`border border-[#dedbd2] bg-white ${compact ? 'p-6 sm:p-8' : 'p-6 sm:p-8'}`}>
-      <div className="mb-6">
-        <p className="text-xs font-medium text-[#7a5e21]">Contatto diretto</p>
-        <h2 className="mt-1 font-editorial text-2xl font-medium text-[#171717] sm:text-3xl">
-          {compact ? 'Hai una domanda? Scrivici' : 'Invia un messaggio'}
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#5c5952]">
-          Compila i campi qui sotto per inoltrare la tua richiesta.
-        </p>
+    <div className={`relative border border-[#dedbd2] bg-white ${compact ? 'p-6 sm:p-8' : 'p-6 sm:p-8'}`}>
+      <AtelierFrameCorners />
+      <div className="mb-6 flex items-start gap-4">
+        <div className="hidden h-11 w-11 shrink-0 items-center justify-center border border-[#dedbd2] bg-[#f8f6f0] text-[#7a5e21] sm:flex">
+          <Mail className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <div>
+          <p className="text-xs font-medium text-[#7a5e21]">Contatto diretto</p>
+          <h2 className="mt-1 font-editorial text-2xl font-medium text-[#171717] sm:text-3xl">
+            {compact ? 'Hai una domanda? Scrivici' : 'Invia un messaggio'}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#5c5952]">
+            Compila i campi qui sotto per inoltrare la tua richiesta.
+          </p>
+        </div>
       </div>
 
       {submittedName !== null ? (

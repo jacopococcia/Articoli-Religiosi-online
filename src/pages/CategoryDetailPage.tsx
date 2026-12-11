@@ -10,6 +10,7 @@ import { FilterPanel } from '../components/FilterPanel';
 import { ProductGrid } from '../components/ProductGrid';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { AtelierFrameCorners, CategoryIcon } from '../components/SacredIcons';
 
 interface CategoryDetailPageProps {
   slug: string;
@@ -106,11 +107,18 @@ export function CategoryDetailPage({ slug }: CategoryDetailPageProps) {
       />
 
       <header className="max-w-3xl">
-        <p className="text-xs font-medium text-[#7a5e21]">Categoria del catalogo</p>
-        <h1 className="mt-2 font-editorial text-4xl font-medium text-[#171717] sm:text-5xl">
-          {category.name}
-        </h1>
-        <div className="mt-4 space-y-3 text-base leading-relaxed text-[#292929]">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#dedbd2] bg-white text-[#171717]">
+            <CategoryIcon slug={category.slug} className="h-6 w-6" />
+          </div>
+          <div>
+            <p className="text-xs font-medium text-[#7a5e21]">Categoria del catalogo</p>
+            <h1 className="mt-1 font-editorial text-4xl font-medium text-[#171717] sm:text-5xl">
+              {category.name}
+            </h1>
+          </div>
+        </div>
+        <div className="mt-5 space-y-3 text-base leading-relaxed text-[#292929]">
           {category.editorialIntro.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}
@@ -118,8 +126,9 @@ export function CategoryDetailPage({ slug }: CategoryDetailPageProps) {
 
         <aside
           aria-label="Sintesi della categoria"
-          className="mt-6 border border-[#dedbd2] bg-[#f1ede4] p-5"
+          className="relative mt-6 border border-[#dedbd2] bg-[#f1ede4] p-5"
         >
+          <AtelierFrameCorners />
           <p className="text-xs font-medium text-[#7a5e21]">In sintesi</p>
           <p data-speakable="true" className="mt-1.5 text-sm leading-relaxed text-[#292929]">
             {category.description} Principali tipologie trattate: {category.subcategories.slice(0, 4).join(', ').toLowerCase()}. Prezzi, misure esatte e disponibilità si verificano direttamente sulle schede Amazon.it.
@@ -185,7 +194,8 @@ export function CategoryDetailPage({ slug }: CategoryDetailPageProps) {
       </div>
 
       {/* Buying Advice */}
-      <section className="mt-14 border border-[#dedbd2] bg-white p-6 sm:p-8">
+      <section className="relative mt-14 border border-[#dedbd2] bg-white p-6 sm:p-8">
+        <AtelierFrameCorners />
         <h2 className="font-editorial text-2xl font-medium text-[#171717] sm:text-3xl">
           Consigli pratici per scegliere in questa categoria
         </h2>
