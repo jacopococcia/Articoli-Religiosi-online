@@ -2,6 +2,7 @@ import React, { useId, useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import { Link } from '../lib/router';
 import { type ContactFormErrors, validateContactForm } from '../lib/contact';
+import { submitContactMessage } from '../lib/contactDelivery';
 
 interface ContactFormProps {
   compact?: boolean;
@@ -47,34 +48,25 @@ export function ContactForm({ compact = false }: ContactFormProps) {
     setIsSubmitting(true);
 
     try {
-      const contactEndpoint =
-        (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() || '/api/contact';
-      const response = await fetch(contactEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
+      const result = await submitContactMessage(
+        {
           name: validation.sanitized.name,
           email: validation.sanitized.email,
           message: validation.sanitized.message,
-          privacyAccepted: true,
           website,
-        }),
-      });
+        },
+        {
+          customEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined,
+          formSubmitTarget: import.meta.env.VITE_FORMSUBMIT_TARGET as string | undefined,
+        }
+      );
 
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        error?: string;
-        fieldErrors?: ContactFormErrors;
-      } | null;
-
-      if (!response.ok || !data?.ok) {
-        if (data?.fieldErrors) {
-          setErrors(data.fieldErrors);
+      if (!result.ok) {
+        if (result.fieldErrors) {
+          setErrors(result.fieldErrors);
         }
         setSubmitError(
-          data?.error ||
+          result.error ||
             'Non è stato possibile inviare il messaggio in questo momento. Riprova tra poco.'
         );
         return;

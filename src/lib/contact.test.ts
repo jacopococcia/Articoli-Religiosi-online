@@ -15,6 +15,7 @@ import {
   stripBasePath,
   withBasePath,
 } from './basePath.ts';
+import { isStaticPagesHost, submitContactMessage } from './contactDelivery.ts';
 import { DEFAULT_CONTACT_RECIPIENT, processContactSubmission } from '../../server/contactMailer.ts';
 
 test('validateContactForm rejects empty or invalid inputs and enforces GDPR privacy consent', () => {
@@ -231,4 +232,65 @@ test('basePath helpers detect GitHub Pages subpath and resolve routes and assets
     resolveAssetUrl('https://cdn.example.com/a.jpg', '/articoli-sacri'),
     'https://cdn.example.com/a.jpg'
   );
+});
+
+test('submitContactMessage uses FormSubmit AJAX on GitHub Pages and handles 405 fallback cleanly', async () => {
+  assert.equal(isStaticPagesHost('jacopococcia.github.io'), true);
+  assert.equal(isStaticPagesHost('localhost'), false);
+
+  const calls: Array<{ url: string; body: string }> = [];
+  const mockFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    calls.push({ url, body: String(init?.body ?? '') });
+    return new Response(JSON.stringify({ success: 'true', message: 'Email sent' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }) as typeof fetch;
+
+  const ghResult = await submitContactMessage(
+    {
+      name: 'Giulia Bianchi',
+      email: 'giulia@example.it',
+      message: 'Vorrei informazioni su un rosario in legno di ulivo.',
+    },
+    { hostname: 'jacopococcia.github.io', fetchFn: mockFetch }
+  );
+
+  assert.equal(ghResult.ok, true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://formsubmit.co/ajax/close2me%40tiscali.it');
+  assert.ok(calls[0].body.includes('Giulia Bianchi'));
+  assert.ok(calls[0].body.includes('giulia@example.it'));
+
+  // Fallback when /api/contact returns 405 on any static host
+  const fallbackUrls: string[] = [];
+  const fallbackFetch = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    fallbackUrls.push(url);
+    if (url === '/api/contact') {
+      return new Response('Method Not Allowed', { status: 405 });
+    }
+    return new Response(
+      JSON.stringify({ success: 'false', message: 'This form needs Activation.' }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  }) as typeof fetch;
+
+  const activationResult = await submitContactMessage(
+    {
+      name: 'Marco Neri',
+      email: 'marco@example.it',
+      message: 'Richiesta su crocifisso da parete in legno di noce.',
+    },
+    { hostname: 'www.miosito-statico.it', fetchFn: fallbackFetch }
+  );
+
+  assert.deepEqual(fallbackUrls, [
+    '/api/contact',
+    'https://formsubmit.co/ajax/close2me%40tiscali.it',
+  ]);
+  assert.equal(activationResult.ok, false);
+  assert.equal(activationResult.needsActivation, true);
+  assert.equal(activationResult.error?.includes('close2me@tiscali.it'), false);
 });
