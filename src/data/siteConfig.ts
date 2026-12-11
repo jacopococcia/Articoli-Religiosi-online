@@ -7,7 +7,7 @@ function readEnv(key: string, fallback: string): string {
 export const SITE_CONFIG = {
   siteName: readEnv('VITE_SITE_NAME', 'Articoli Sacri online'),
   tagline: 'Guida agli oggetti sacri e ai regali religiosi disponibili su Amazon.it',
-  siteUrl: readEnv('VITE_SITE_URL', 'https://www.esempio-articolisacrionline.it'),
+  siteUrl: readEnv('VITE_SITE_URL', 'https://www.articolisacri.online'),
   amazonAffiliateTag: readEnv('VITE_AMAZON_AFFILIATE_TAG', '280177-21'),
   locale: 'it_IT',
   language: 'it',
@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     vat: readEnv('VITE_OWNER_VAT', '[Partita IVA, se applicabile]'),
     email: readEnv('VITE_OWNER_EMAIL', '[info@tuodominio.it]'),
     address: readEnv('VITE_OWNER_ADDRESS', '[Indirizzo completo, CAP, Città, Italia]'),
-    domain: readEnv('VITE_SITE_URL', 'https://www.esempio-articolisacrionline.it'),
+    domain: readEnv('VITE_SITE_URL', 'https://www.articolisacri.online'),
     hostingProvider: readEnv('VITE_HOSTING_PROVIDER', '[Provider Hosting da configurare]'),
     analyticsProvider: readEnv('VITE_ANALYTICS_PROVIDER', '[Nessuno strumento attivo senza consenso]'),
     cmpProvider: readEnv('VITE_CMP_PROVIDER', '[CMP conforme alle Linee Guida Garante Privacy]'),

@@ -4,5 +4,5 @@ Allow: /
 Disallow: /ricerca?
 
 # Risorse di indicizzazione e sintesi editoriale
-Sitemap: https://www.esempio-articolisacrionline.it/sitemap.xml
-# Manifesto GEO: https://www.esempio-articolisacrionline.it/llms.txt
+Sitemap: https://www.articolisacri.online/sitemap.xml
+# Manifesto GEO: https://www.articolisacri.online/llms.txt

@@ -41,6 +41,12 @@ export default defineConfig(({command}) => {
             if (fs.existsSync(indexHtml)) {
               fs.copyFileSync(indexHtml, notFoundHtml);
             }
+
+            // Preserve GitHub Pages custom domain CNAME in dist/
+            const rootCname = path.resolve(__dirname, 'CNAME');
+            if (fs.existsSync(rootCname)) {
+              fs.copyFileSync(rootCname, path.resolve(distDir, 'CNAME'));
+            }
           }
         },
       },

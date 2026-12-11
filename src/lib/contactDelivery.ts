@@ -33,7 +33,11 @@ function getStaticRelayTarget(override?: string): string {
 
 export function isStaticPagesHost(hostname: string): boolean {
   const lower = (hostname ?? '').trim().toLowerCase();
-  return lower.endsWith('.github.io');
+  return (
+    lower.endsWith('.github.io') ||
+    lower === 'www.articolisacri.online' ||
+    lower === 'articolisacri.online'
+  );
 }
 
 async function sendViaFormSubmit(
