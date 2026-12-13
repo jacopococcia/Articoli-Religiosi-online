@@ -48,6 +48,32 @@
   background-size: 24px 24px, 100% 100%;
 }
 
+@keyframes angelWingFront {
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-10deg) scaleY(0.94);
+  }
+}
+
+@keyframes angelWingBack {
+  0%, 100% {
+    transform: rotate(2deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(-13deg) scaleY(0.92);
+  }
+}
+
+.angel-wing-front {
+  animation: angelWingFront 2.4s ease-in-out infinite;
+}
+
+.angel-wing-back {
+  animation: angelWingBack 2.4s ease-in-out infinite 0.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -203,7 +203,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
             </a>
 
             <p className="mt-3 text-xs leading-relaxed text-[#5c5952]">
-              Link esterno affiliato verso <span className="font-medium text-[#292929]">www.amazon.it</span> (codice associato {affiliate.tag}). {SITE_CONFIG.disclosures.amazonMandatory}
+              Il link porterà alle migliori offerte di prodotto attualmente presenti su Amazon Italia
             </p>
           </div>
         </div>

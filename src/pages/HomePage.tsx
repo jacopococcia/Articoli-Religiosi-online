@@ -20,6 +20,7 @@ import {
   OccasionIcon,
   PillarIcon,
 } from '../components/SacredIcons';
+import { FloatingGuardianAngel } from '../components/FloatingGuardianAngel';
 import type { FaqItem } from '../types/catalog';
 
 const HOME_FAQS: FaqItem[] = [
@@ -88,6 +89,7 @@ export function HomePage() {
 
   return (
     <div>
+      <FloatingGuardianAngel />
       {/* 1. Calm Architectural Hero */}
       <section className="bg-atelier-paper border-b border-[#dedbd2]">
         <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
