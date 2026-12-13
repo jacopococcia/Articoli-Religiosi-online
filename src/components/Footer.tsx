@@ -1,4 +1,5 @@
 import { Link } from '../lib/router';
+import { APP_BASE_PATH, withBasePath } from '../lib/basePath';
 import { CATEGORIES } from '../data/categories';
 import { getHomeOccasions } from '../data/occasions';
 import { SITE_CONFIG } from '../data/siteConfig';
@@ -45,6 +46,24 @@ export function Footer({ onOpenCookiePreferences }: FooterProps) {
             <p className="mt-4 text-xs leading-relaxed text-[#5c5952]">
               {SITE_CONFIG.disclosures.amazonMandatory}
             </p>
+            <div className="mt-4">
+              <a
+                href="https://www.facebook.com/articolisacrionline"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Pagina Facebook di Articoli Sacri online (apre una nuova scheda)"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#b08d3c]/50 bg-[#f8f6f0] text-[#b08d3c] transition-colors hover:border-[#7a5e21] hover:bg-white hover:text-[#7a5e21]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 fill-current"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M13.5 21v-8.2h2.75l.42-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.3-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26V9.6H7.35v3.2h2.8V21h3.35z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <nav aria-label="Categorie nel footer">
@@ -143,6 +162,16 @@ export function Footer({ onOpenCookiePreferences }: FooterProps) {
                 <Link to="/sitemap" className="text-[#292929] hover:text-[#7a5e21]">
                   Sitemap HTML
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={withBasePath('/rss.xml', APP_BASE_PATH)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#292929] hover:text-[#7a5e21]"
+                >
+                  Feed RSS
+                </a>
               </li>
               <li>
                 <button
