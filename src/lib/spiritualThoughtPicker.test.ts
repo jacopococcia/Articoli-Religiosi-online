@@ -9,10 +9,10 @@ import {
   resetLastShownThoughtId,
 } from './spiritualThoughtPicker';
 
-test('SPIRITUAL_THOUGHTS contains at least 30 distinct saints and popes with existing artwork and authentic quotes', () => {
+test('SPIRITUAL_THOUGHTS contains only genuine WebP tempera portraits (no stylized SVGs) and every file exists on disk', () => {
   assert.ok(
-    SPIRITUAL_THOUGHTS.length >= 30,
-    `expected at least 30 entries, got ${SPIRITUAL_THOUGHTS.length}`
+    SPIRITUAL_THOUGHTS.length >= 18,
+    `expected at least 18 painted tempera portraits, got ${SPIRITUAL_THOUGHTS.length}`
   );
   const ids = new Set<string>();
   const authors = new Set<string>();
@@ -31,15 +31,13 @@ test('SPIRITUAL_THOUGHTS contains at least 30 distinct saints and popes with exi
 
     assert.ok(item.quote.length > 20, `quote too short for ${item.id}`);
     assert.ok(
-      item.imageUrl.endsWith('.webp') || item.imageUrl.endsWith('.svg'),
-      `expected WebP or SVG artwork for ${item.id}`
+      item.imageUrl.startsWith('/src/assets/images/tempera_') && item.imageUrl.endsWith('.webp'),
+      `expected painted WebP tempera portrait for ${item.id}, got ${item.imageUrl}`
     );
     assert.ok(item.imageAlt.length > 15);
 
-    const diskPath = item.imageUrl.startsWith('/illustrations/')
-      ? path.resolve('public', item.imageUrl.slice(1))
-      : path.resolve(item.imageUrl.slice(1));
-    assert.ok(fs.existsSync(diskPath), `missing artwork file on disk: ${diskPath}`);
+    const diskPath = path.resolve(item.imageUrl.slice(1));
+    assert.ok(fs.existsSync(diskPath), `missing painted portrait on disk: ${diskPath}`);
   }
 });
 
