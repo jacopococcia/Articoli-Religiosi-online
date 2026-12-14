@@ -11,6 +11,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ResilientImage } from '../components/ResilientImage';
 import { ProductGrid } from '../components/ProductGrid';
 import { AffiliateDisclosure } from '../components/AffiliateDisclosure';
+import { SpiritualThoughtCard } from '../components/SpiritualThoughtCard';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -98,6 +99,7 @@ export function ProductDetailPage({ slug }: ProductDetailPageProps) {
               Immagine editoriale dimostrativa. Le fotografie effettive dell’articolo si consultano direttamente sulla scheda Amazon.it.
             </p>
           )}
+          <SpiritualThoughtCard productSlug={product.slug} />
         </div>
 
         {/* Right: Contiguous Product Information & Amazon Action */}

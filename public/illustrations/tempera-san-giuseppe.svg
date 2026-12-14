@@ -1,0 +1,75 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640' width='640' height='640'>
+  <defs>
+    <linearGradient id='bgGrad' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#e7e2d5'/>
+      <stop offset='55%' stop-color='#f4efe2'/>
+      <stop offset='100%' stop-color='#d9cca9'/>
+    </linearGradient>
+    <radialGradient id='haloGrad' cx='50%' cy='42%' r='36%'>
+      <stop offset='0%' stop-color='#fbf7eb' stop-opacity='0.95'/>
+      <stop offset='52%' stop-color='#ebd8a4' stop-opacity='0.65'/>
+      <stop offset='100%' stop-color='#ebd8a4' stop-opacity='0'/>
+    </radialGradient>
+    <linearGradient id='goldLeaf' x1='0' y1='0' x2='1' y2='1'>
+      <stop offset='0%' stop-color='#e6cf94'/>
+      <stop offset='50%' stop-color='#c7a559'/>
+      <stop offset='100%' stop-color='#a6853c'/>
+    </linearGradient>
+    <filter id='temperaGrain' x='0%' y='0%' width='100%' height='100%'>
+      <feTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='3' seed='43' result='noise'/>
+      <feColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0.11 0' in='noise' result='coloredNoise'/>
+      <feComposite in='coloredNoise' in2='SourceGraphic' operator='atop'/>
+    </filter>
+    <filter id='softBrush' x='-10%' y='-10%' width='120%' height='120%'>
+      <feDropShadow dx='0' dy='2' stdDeviation='3' flood-color='#6c5a41' flood-opacity='0.14'/>
+    </filter>
+  </defs>
+
+  <!-- Aged warm gesso tempera panel background -->
+  <rect width='640' height='640' fill='url(#bgGrad)'/>
+
+  <!-- Soft mottled fresco washes -->
+  <ellipse cx='160' cy='140' rx='220' ry='180' fill='#efe7d6' opacity='0.45'/>
+  <ellipse cx='500' cy='500' rx='240' ry='190' fill='#d9cca9' opacity='0.38'/>
+
+  <!-- Subtle architectural Romanesque fresco arch -->
+  <path d='M52 590 V250 C52 108 168 48 320 48 C472 48 588 108 588 250 V590 Z' fill='none' stroke='#c6b796' stroke-width='22' opacity='0.52'/>
+  <path d='M74 584 V254 C74 124 180 70 320 70 C460 70 566 124 566 254 V584 Z' fill='none' stroke='#b28f40' stroke-width='2.2' opacity='0.55'/>
+  <path d='M84 576 V258 C84 136 186 84 320 84 C454 84 556 136 556 258 V576 Z' fill='none' stroke='#b28f40' stroke-width='1' stroke-dasharray='3 6' opacity='0.5'/>
+
+  <!-- Luminous punched gold-leaf nimbus halo -->
+  <circle cx='320' cy='272' r='164' fill='url(#haloGrad)'/>
+  <circle cx='320' cy='272' r='134' fill='none' stroke='#b89548' stroke-width='1.8' opacity='0.52'/>
+  <circle cx='320' cy='272' r='124' fill='none' stroke='#b89548' stroke-width='1.2' stroke-dasharray='2 5' opacity='0.55'/>
+
+  <!-- Bespoke devotional tempera iconography -->
+  
+      <g filter='url(#softBrush)'>
+        <!-- Carpenter's wooden square in warm muted walnut -->
+        <path d='M214 274 H244 V452 H426 V480 H214 Z' fill='#b69b78' stroke='#7f684c' stroke-width='2.2'/>
+        <!-- Flowering lily staff of Saint Joseph -->
+        <path d='M348 492 L292 204' stroke='#8b7152' stroke-width='6.5' stroke-linecap='round'/>
+        <!-- Delicate pale sage leaves -->
+        <ellipse cx='286' cy='286' rx='24' ry='8' transform='rotate(-38 286 286)' fill='#959e80'/>
+        <ellipse cx='330' cy='296' rx='24' ry='8' transform='rotate(28 330 296)' fill='#8a9476'/>
+        <ellipse cx='302' cy='344' rx='22' ry='7' transform='rotate(-32 302 344)' fill='#959e80'/>
+        <!-- White tempera lilies at top of staff -->
+        <g fill='#fcf9f0' stroke='#9c8c72' stroke-width='1.8'>
+          <path d='M292 204 C264 188 260 156 288 156 C306 168 308 190 292 204 Z'/>
+          <path d='M292 204 C318 184 342 192 332 218 C316 224 298 218 292 204 Z'/>
+          <path d='M292 204 C272 218 248 214 254 190 C268 182 286 190 292 204 Z'/>
+          <path d='M310 236 C334 220 356 228 348 250 C332 256 316 248 310 236 Z'/>
+        </g>
+        <circle cx='292' cy='196' r='5' fill='#c8a452'/>
+      </g>
+
+  <!-- Subtle classical gilded monogram cartouche at base -->
+  <line x1='246' y1='536' x2='288' y2='536' stroke='#b28f40' stroke-width='1.2' opacity='0.65'/>
+  <text x='320' y='542' text-anchor='middle' font-family='Georgia, serif' font-size='16' letter-spacing='3' fill='#876c34' opacity='0.82'>S·G</text>
+  <line x1='352' y1='536' x2='394' y2='536' stroke='#b28f40' stroke-width='1.2' opacity='0.65'/>
+
+  <!-- Subtle hairline fresco craquelure & aged edge vignette -->
+  <path d='M92 146 Q116 178 108 214 M544 162 Q522 206 534 246 M112 496 Q142 518 136 556' fill='none' stroke='#8a7659' stroke-width='0.8' opacity='0.22'/>
+  <rect x='14' y='14' width='612' height='612' fill='none' stroke='#9b876a' stroke-width='2' opacity='0.34'/>
+  <rect width='640' height='640' fill='#f6f1e4' opacity='0.06' filter='url(#temperaGrain)'/>
+</svg>
